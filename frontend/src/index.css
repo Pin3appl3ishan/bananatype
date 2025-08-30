@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100;
+    font-family: "JetBrains Mono", monospace;
+  }
+}
+
+@layer components {
+  .typing-cursor {
+    @apply border-l-2 border-primary-500 bg-primary-100 dark:bg-primary-900;
+    animation: blink 1s infinite;
+  }
+
+  .typing-correct {
+    @apply text-success bg-success/10;
+  }
+
+  .typing-incorrect {
+    @apply text-error bg-error/10;
+  }
+
+  .typing-current {
+    @apply bg-primary-200 dark:bg-primary-800;
+  }
+
+  .typing-remaining {
+    @apply text-gray-600 dark:text-gray-400;
+  }
+
+  .typing-container {
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
+    max-width: 100%;
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
